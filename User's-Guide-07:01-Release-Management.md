@@ -34,9 +34,9 @@ committed and is in an operable, but not guaranteed, state. Release candidates
 will be labeled `-rc.1`, `-rc.2`, and so on.
 
 After a new release, all package versions in `master` will be updated to a
-version of `X.Y.Z-next`. This should _not_ be taken as indicative that the next
+version of `X.Y.Z-wip`. This should _not_ be taken as indicative that the next
 release will be a patch release and new features may hit `master` that would
-otherwise violate semantic versioning. `-next` versions will never be uploaded
+otherwise violate semantic versioning. `-wip` versions will never be uploaded
 to NPM. Once the next version is determined, the version will then be changed
 to `alpha`.
 

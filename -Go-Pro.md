@@ -22,10 +22,10 @@ order and priority of new features.
 | ----------------------------------- | --------------- | ------------------------ | --------------------------- |
 | **Audience**                        | Small Projects  | Small Businesses         | Medium to Large Businesses  |
 | JS/TypeScript support               | ✓               | ✓                       | ✓                           |
-| [[Immediate jobs\|User's-Guide-04:00-Defining-and-Sending-Jobs]] (`performAsync`)    | ✓               | ✓                       | ✓                           |
-| [[Scheduled jobs\|User's-Guide-04:01-Scheduled-Jobs]] (`performAt`)       | ✓               | ✓                       | ✓                           |
-| Job prioritization with queues      | ✓               | ✓                       | ✓                           |
-| Configurable job retry on failure   | ✓               | ✓                       | ✓                           |
+| [[Immediate jobs\|User's-Guide-04:00-Defining-and-Sending-Jobs]]    | ✓               | ✓                       | ✓                           |
+| [[Scheduled jobs\|User's-Guide-04:01-Scheduled-Jobs]]       | ✓               | ✓                       | ✓                           |
+| Queue prioritization      | ✓               | ✓                       | ✓                           |
+| Configurable job retry   | ✓               | ✓                       | ✓                           |
 | Custom plugins                      | ✓               | ✓                       | ✓                           |
 | JSON Logs                           | ✓               | ✓                       | ✓                           |
 | [[Web UI\|User's-Guide-06:01-The-Web-UI]]                              | ✓\*             | ✓\*                     | ✓\*                         |
@@ -38,18 +38,15 @@ order and priority of new features.
 | [[Unique Jobs\|User's-Guide-05:02-Enterprise:-Unique-Jobs]]                         |                 |                         | ✓                           |
 | [[Argument Encryption\|User's-Guide-05:03-Enterprise:-Argument-Encryption]]                 |                 |                         | ✓                           |
 | **License**                         | LGPL 3.0        | Commercial              | Commercial                    |
-| **Support**                         | None        | Email                       | Email (priority)              |
-| **Pricing**                         | Free            | $895/year†              | $1895/100 workers/year‡       |
-| **Payment Methods**                 | n/a             | Credit card             | Credit card, invoice          |
+| **Support**                         | None        | Private issue tracker       | Private issue tracker (priority)              |
+| **Pricing**                         | Free            | $895/year†              | TBD                           |
+| **Payment Methods**                 | n/a             | Stripe             | Stripe, invoice          |
 | **Availability**                    | Right now!      | Right now!              | Coming soon                   |
 
 - **\***: The Web UI at each level expands in functionality to match the tier of
   server. (They're different packages.)
 - **†**: the Pro version may be used on an unlimited number of servers with an
   unlimited number of processes.
-- **‡** TaskBotJS is tunable to allow for a maximum number of in-flight workers.
-  Each TaskBotJS Enterprise license entitles the purchaser to run 100 workers
-  across any number of processes. (At default levels, this is 5 processes.)
 
 These licenses are _non-transferable_ and must be used by the purchaser. If you
 and your company would like to use TaskBotJS Enterprise in an embedded or an
