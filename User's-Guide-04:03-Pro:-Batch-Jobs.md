@@ -117,4 +117,5 @@ This batch will do some not-rocket-science stuff:
   `TriggeredOnFailJob` with no arguments.
 
 I've tried to design this for simplicity of operation. It's been useful to me in
-production. I think you'll love it.
+production and it's integrated into [[the web UI|User's-Guide-06:01-The-Web-UI]].
+I think you'll love it.
