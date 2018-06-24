@@ -58,24 +58,50 @@ and everything works as expected. It maps pretty similarly to how one would use
 this:
 
 ```
-always-auth=true
-registry=https://npm.edboxes.com/
-//npm.edboxes.com/:_authToken=GITLAB_PERSONAL_ACCESS_TOKEN
+registry=https://registry.npmjs.org/
+
+@taskbotjs-pro:registry=https://npm.edboxes.com/
+@taskbotjs-ent:registry=https://npm.edboxes.com/
+//npm.edboxes.com/:always-auth=true
+//npm.edboxes.com/:username=GITLAB_USERNAME
+//npm.edboxes.com/:_password=GITLAB_PERSONAL_ACCESS_TOKEN
+//npm.edboxes.com/:email=foo@example.com
 ```
 
 (Please note that the trailing slash is _required_, otherwise `yarn` might have
 a sad.)
 
-`GITLAB_PERSONAL_ACCESS_TOKEN` is big and full of capital letters, but it's
-the straw that stirs the drink here. By fetching a Personal Access Token from
-your GitLab account and passing it as the auth token here,
+`GITLAB_PERSONAL_ACCESS_TOKEN` can be acquired from logging into GitLab and
+generating an access token. (Ordinarily it's a little fraught to store project
+credentials in a git repo, but these are shared development credentials; it's
+somewhat unavoidable unless you have a significantly more elaborate development
+structure than most of my clients!)
 
-# Ending Use of TaskBotJS #
-Should you wish to stop using TaskBotJS Pro or Enterprise, you'll still retain
+When in a repository with this .npmrc file you can log in on a user level by
+going `npm login --always-auth --registry https://edboxes.com`, and `npm` will
+pre-fill your authentication data from the project `.npmrc` file. It'll then
+work transparently, fetching `@taskbot-pro` or `@taskbot-ent`-scoped packages
+from me and everything else from NPM.
+
+The other alternative method of deploying is to use an `_authToken`, where you
+log into one system with `npm login --registry https://edboxes.com` and copy
+the contents of `~/.npmrc` into the project directory. This token is safe to
+use on any machine, but can be expired by any developer by logging out of NPM
+on their machines--so it's a little less safe.
+
+Ultimately, though, your best option is to use your own proxy, centralize
+access to TaskBotJS, and go from there.
+
+# Cancellation and Nonpayment #
+Should you wish to cancel TaskBotJS Pro or Enterprise, you'll still retain
 access to the GitLab server and to the private NPM registry until the end of
 your current year's subscription.
 
-# Nonpayment #
+If your subscription is being auto-renewed and payment fails for some reason,
+I'll reach out to the e-mail address on file. I'm not here to throw a wrench
+into your development workflow, and so I won't just pull the plug on your
+access, but you can expect me to rescind access if I haven't heard from you
+within 30 days after the first attempted subscription renewal.
 
 [the internal project tracker]: https://projects.edboxes.com
 
