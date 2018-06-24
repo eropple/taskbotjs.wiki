@@ -101,16 +101,32 @@ const clientPool = Client.withRedisOptions(logger, { url: "redis://oss.dev.bot:6
 // this will yield until there's an available client (backed by
 // a Redis client) to queue jobs.
 await clientPool.use(async (taskbot) => {
-  taskbot.performAsync(ArgJob, 35);
+  taskbot.perform(ArgJob, 35);
 });
 ```
 
 The client uses `ArgJob` to determine the settings for stuff like job retries,
-whether to store a backtrace (and how much of it) when TaskBotJS catches an error
-thrown from the job, and other similar settings. (If you'd like to override the
-defaults defined in the job itself, you can use
-`taskbot.performAsyncWithOptions`, and the type `JobDescriptorOptions` includes
-the valid options that the method accepts.)
+whether to store a backtrace (and how much of it) when TaskBotJS catches an
+error thrown from the job, and other similar settings. (If you'd like to
+override the defaults defined in the job itself, you can use
+`taskbot.performWithOptions`, and the type `JobDescriptorOptions` includes the
+valid options that the method accepts.)
+
+### The Default Client Pool ###
+An early and consistent bit of feedback with regards to TaskBotJS is that
+there's a lot of boilerplate around running a job. You have to pass a
+`ClientPool` down, then you have to `await clientPool.use` to get an instance,
+and so on. That's kind of a bummer, and for many applications it can be
+distracting.
+
+TaskBotJS's codebase steadfastly avoids singletons and unlike its inspiration
+Sidekiq it's quite possible to have multiple differently-configured TaskBotJS
+clients in the same process. (I don't envision most use cases to need it, but
+doing so encouraged better encapsulation and a cleaner design.) However, there
+is one place where you as a developer can opt into singleton invocation of jobs.
+By calling `Job.setDefaultClientPool` (a static method on the `Job` class), you
+enable the use of the methods `Job.perform`, `Job.scheduleIn`, `Job.scheduleAt`,
+and the related `WithOptions` methods.
 
 [`NoDeps`]: https://github.com/eropple/taskbotjs/blob/master/example/src/NoDeps.ts
 
