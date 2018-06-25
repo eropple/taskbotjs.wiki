@@ -119,14 +119,35 @@ there's a lot of boilerplate around running a job. You have to pass a
 and so on. That's kind of a bummer, and for many applications it can be
 distracting.
 
-TaskBotJS's codebase steadfastly avoids singletons and unlike its inspiration
+TaskBotJS's codebase avoids singletons and unlike its inspiration
 Sidekiq it's quite possible to have multiple differently-configured TaskBotJS
 clients in the same process. (I don't envision most use cases to need it, but
 doing so encouraged better encapsulation and a cleaner design.) However, there
 is one place where you as a developer can opt into singleton invocation of jobs.
 By calling `Job.setDefaultClientPool` (a static method on the `Job` class), you
 enable the use of the methods `Job.perform`, `Job.scheduleIn`, `Job.scheduleAt`,
-and the related `WithOptions` methods.
+and the related `WithOptions` methods. The below is cropped from the example
+project:
+
+```ts
+const clientPool = Client.withRedisOptions(/* ... */);
+Job.setDefaultClientPool(clientPool);
+
+(async () => {
+  while (true) {
+    // ...
+
+    if (chance.integer({ min: 0, max: 100 }) < 5) {
+      logger.info("Queueing fail job.");
+      await FailJob.perform();
+    }
+
+    if (chance.integer({ min: 0, max: 100 }) < 5) {
+      logger.info("Queueing long job.");
+      await LongJob.perform();
+    }
+  }
+```
 
 [`NoDeps`]: https://github.com/eropple/taskbotjs/blob/master/example/src/NoDeps.ts
 
