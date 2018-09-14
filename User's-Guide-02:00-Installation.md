@@ -36,11 +36,11 @@ easily specify a date for `performAt` or create a backoff strategy, I find it's
 easier to do with `luxon`.
 
 ```bash
-npm install --save @taskbotjs/server @taskbotjs/client bunyan bunyan-prettystream-circularsafe
+npm install --save @taskbotjs/service @taskbotjs/client bunyan bunyan-prettystream-circularsafe
 # and, if you're using TypeScript
 npm install --save-dev @types/bunyan
 # or! (I usually use yarn but I'll try to remember to include npm instructions)
-yarn add @taskbotjs/server @taskbotjs/client bunyan bunyan-prettystream-circularsafe
+yarn add @taskbotjs/service @taskbotjs/client bunyan bunyan-prettystream-circularsafe
 yarn add --dev @types/bunyan # for TypeScript
 ```
 
